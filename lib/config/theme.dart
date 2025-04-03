@@ -10,6 +10,9 @@ class AppTheme {
       primaryColor: colorPrimary,
       focusColor: colorPrimary,
       dividerColor: Colors.transparent,
+
+      fontFamily: 'Cairo',
+
       cardTheme:
       CardTheme(surfaceTintColor: Colors.white),
       textSelectionTheme: const TextSelectionThemeData(
@@ -24,7 +27,7 @@ class AppTheme {
         centerTitle: true,
         elevation: 0,
         iconTheme: IconThemeData(color: colorPrimaryDark),
-        titleTextStyle: TextStyle(fontSize: 25, color: colorPrimaryDark)
+        titleTextStyle: TextStyle(fontSize: 25, color: colorPrimaryDark , fontFamily: 'Cairo',)
       ),
       iconTheme: const IconThemeData(color: Colors.white),
       colorScheme: ThemeData().colorScheme.copyWith(

@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:bloc/bloc.dart';
+import 'package:flutter/services.dart';
 import 'package:glowgum_flutter/data/network/utils/request_obj.dart';
 import 'package:glowgum_flutter/domain/models/history.dart';
 import 'package:glowgum_flutter/domain/request/main_request.dart';
@@ -6,6 +9,7 @@ import 'package:glowgum_flutter/domain/response/history_list_response.dart';
 import 'package:equatable/equatable.dart';
 
 import '../../../../data/network/utils/api_callBack.dart';
+import '../../../../domain/models/information_model.dart';
 import '../../../../domain/repository/app_repository.dart';
 import '../../../../utils/shared_prefrences_helper.dart';
 
@@ -27,7 +31,10 @@ class HistoryBloc extends Bloc<HistoryEvent, HistoryState> {
     }
 
     if(event is HomeScreenStartEvent){
+
+      List<InformationModel> infoList = await _loadInfoListFromAssets();
       emit(HomeScreenStarted());
+      emit(InformationListSuccess(infoList: infoList));
     }
 
 
@@ -55,15 +62,11 @@ class HistoryBloc extends Bloc<HistoryEvent, HistoryState> {
     if(event is DeleteHistoryItemEvent){
 
       var user = getUser();
-
-
       Map<String, dynamic> myFields = {
         'historyId': event.historyId,
         'userId': user.userId,
       };
-
       var req = MainRequest(UserId: user.userId, body:  myFields);
-
       emit(IsDataLoading(isLoading: true));
       await repository.deleteHistoryItem(RequestObj(value: req),  callBack: ApiCallBack<String>(
           onSuccess: (response)  {
@@ -78,5 +81,31 @@ class HistoryBloc extends Bloc<HistoryEvent, HistoryState> {
 
     }
   }
+
+
+  Future<List<InformationModel>> _loadInfoListFromAssets() async {
+
+    var stringResponse = await readAssetsFile();
+    var jsonResponse = json.decode(stringResponse!);
+    List<InformationModel> infoList  = List.from(jsonResponse['infoListJson'])
+        .map((item) => InformationModel?.fromJson(item))
+        .toList();
+
+    return infoList;
+  }
+
+
+
+  static Future<String?> readAssetsFile() async {
+    try {
+      final jsonString = await rootBundle.loadString('assets/data/information.json');
+      return jsonString;
+    }
+    catch (e) {
+      print('Error reading assets file: $e');
+      return null;
+    }
+  }
+
 
 }

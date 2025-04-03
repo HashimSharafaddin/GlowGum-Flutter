@@ -18,6 +18,7 @@ import '../../../../config/colors.dart';
 import '../../../../config/constants.dart';
 import '../../../../config/strings.dart';
 import '../../../../config/theme/gen/assets.gen.dart';
+import '../../../../domain/models/information_model.dart';
 import '../../../../utils/common_themes.dart';
 import '../../../sharedWidgets/screen_background_curved.dart';
 import '../../uploadsHistory/bloc/history_bloc.dart';
@@ -40,6 +41,9 @@ class HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateMi
   void initState()  {
     super.initState();
     userDataModel = getUser();
+    BlocProvider.of<HistoryBloc>(context).add(HomeScreenStartEvent());
+
+
   }
 
   @override
@@ -62,12 +66,18 @@ class HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateMi
 
 
 
+   List<InformationModel> infoList = [];
+
 
    _pageBody() {
      return BlocConsumer<HistoryBloc, HistoryState>(
-       listener: (context, lvlState) async {
-         if (lvlState is HomeScreenStarted) {
+       listener: (context, scrnState) async {
+         if (scrnState is HomeScreenStarted) {
            userDataModel = getUser();
+         }
+         if (scrnState is InformationListSuccess) {
+           infoList.clear();
+           infoList.addAll(scrnState.infoList);
          }
        },
        builder: (context, state) {
@@ -89,16 +99,11 @@ class HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateMi
                      padding: EdgeInsets.symmetric(horizontal: 15, vertical: 10),
                      color: colorPrimaryLight,
                      child:
-
                      Row(
                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                        crossAxisAlignment: CrossAxisAlignment.center,
                        children: [
-
-                         // AppLogoHorizontal(),
-
-
-                         Container(
+                         SizedBox(
                              width: AppDimensions.getWidth(context, 25),
                              height: AppDimensions.getWidth(context, 25),
                              child : Image.asset(ProjectAssets.img.logo.path)),
@@ -112,35 +117,28 @@ class HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateMi
                  ),
                ),
 
-
                SliverList(
-                 delegate: SliverChildBuilderDelegate((context, index) {//build your list item here.
-                   if (index == 0) {
-                     return Padding(padding: const EdgeInsets.all(8.0),
-                         child: AppText(text: Strings.lblNews.tr(), size: 20, color: Colors.black,));
-                   }
-
-                   else {// Build your list items here, adjusting the index
-                     return
-                       _newsItemWidget('$index News item');
-                   }
-
-
-
+                 delegate:
+                 SliverChildBuilderDelegate(
+                   childCount: infoList.length+1,
+                   (context, index) {//build your list item here.
+                     if (index == 0) {
+                       return Padding(padding: const EdgeInsets.all(8.0),
+                           child: AppText(text: Strings.lblNews.tr(), size: 20, color: Colors.black,));
+                     }
+                     else {// Build your list items here, adjusting the index
+                       return
+                         _informationItemWidget(infoList[index-1]);
+                     }
                  },
-                   childCount: 20,
                  ),
                ),
-
-
              ],
            );
 
        },
      );
    }
-
-
 
 
 
@@ -173,8 +171,7 @@ class HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateMi
             child: IconButton(
                 padding:  EdgeInsets.zero,
                 icon: Icon(CupertinoIcons.profile_circled, size:25, color: Colors.white,),
-                onPressed: () {
-                  // open edit profile screen
+                onPressed: () { // open edit profile screen
                   context.pushRoute(const ProfileRoute());
                 }
                 ),
@@ -216,47 +213,57 @@ class HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateMi
 
 
 
-  _newsItemWidget(String title){
+  _informationItemWidget(InformationModel model){
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
       decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(15),),
-      child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.start,
-          children: [
+      child: InkWell(
+        onTap: () {
+          context.router.push(NewsDetailsRoute(resultModel: model));
+        },
+        child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
 
 
-            Container(
-                width: AppDimensions.getWidth(context, 25),
-                height: AppDimensions.getWidth(context, 25),
-                decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(15),
-                    boxShadow: getShadow(colorPrimaryLight.withOpacity(0.4))
-                ),
-                child : Image.asset(ProjectAssets.img.logo.path)),
+              Container(
+                  width: AppDimensions.getWidth(context, 25),
+                  height: AppDimensions.getWidth(context, 25),
+                  decoration: BoxDecoration(borderRadius: BorderRadius.circular(15), boxShadow: getShadow(colorPrimaryLight.withOpacity(0.4))),
+                  child :
 
+                  Image.network(model.imgUrl!, fit: BoxFit.cover,
+                    errorBuilder: (BuildContext context, Object exception, StackTrace? stackTrace) {
+                      return Image.asset(ProjectAssets.img.logo.path);
+                    },
+                  )
 
-
-            // SizedBox(width: 30,),
-
-            Padding(
-              padding: EdgeInsets.symmetric(vertical: 15, horizontal: 10),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-
-                  AppText(text:  title, size: 16, color: Colors.black,),
-                  SizedBox(height: 10,),
-                  AppText(text: 'news body', size: 14, color: Colors.black87,),
-
-                ],
               ),
-            )
 
 
-          ],
-        ),
+
+              // SizedBox(width: 30,),
+
+              Padding(
+                padding: EdgeInsets.symmetric(vertical: 15, horizontal: 10),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+
+                    AppText(text:  model.title, size: 16, color: Colors.black,),
+                    SizedBox(height: 10,),
+                    AppText(text: 'news body', size: 14, color: Colors.black87,),
+
+                  ],
+                ),
+              )
+
+
+            ],
+          ),
+      ),
     );
 
   }

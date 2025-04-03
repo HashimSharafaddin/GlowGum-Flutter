@@ -46,7 +46,7 @@ abstract class _$AppRouter extends RootStackRouter {
         routeData: routeData,
         child: NewsDetailsScreen(
           key: args.key,
-          resultModel: args.resultModel,
+          model: args.resultModel,
         ),
       );
     },
@@ -157,7 +157,7 @@ class MainRoute extends PageRouteInfo<void> {
 class NewsDetailsRoute extends PageRouteInfo<NewsDetailsRouteArgs> {
   NewsDetailsRoute({
     Key? key,
-    ProcessingResultModel? resultModel,
+    InformationModel? resultModel,
     List<PageRouteInfo>? children,
   }) : super(
           NewsDetailsRoute.name,
@@ -182,7 +182,7 @@ class NewsDetailsRouteArgs {
 
   final Key? key;
 
-  final ProcessingResultModel? resultModel;
+  final InformationModel? resultModel;
 
   @override
   String toString() {

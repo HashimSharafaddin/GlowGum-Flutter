@@ -35,10 +35,15 @@ class IsDataError extends HistoryState {
 }
 
 
-
 final class GetHistoryListSuccess extends HistoryState {
   final List<HistoryModel> historyList;
   GetHistoryListSuccess({required this.historyList});
+}
+
+
+final class InformationListSuccess extends HistoryState {
+  final List<InformationModel> infoList;
+  InformationListSuccess({required this.infoList});
 }
 
 final class DeleteHistoryITemSuccess extends HistoryState {

@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:glowgum_flutter/config/constants.dart';
+import 'package:glowgum_flutter/domain/models/information_model.dart';
 import 'package:glowgum_flutter/domain/models/processing_result.dart';
 import 'package:glowgum_flutter/presentation/sharedWidgets/app_texts.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -13,15 +14,16 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../config/app_dimensions.dart';
 import '../../../../config/colors.dart';
 import '../../../../config/strings.dart';
+import '../../../config/theme/gen/assets.gen.dart';
 import '../../sharedWidgets/screen_background_curved.dart';
 
 
 @RoutePage()
 class NewsDetailsScreen extends StatefulWidget {
 
-  final ProcessingResultModel? resultModel;
+  final InformationModel? model;
 
-  const NewsDetailsScreen({super.key, this.resultModel});
+  const NewsDetailsScreen({super.key, this.model});
 
 
   @override
@@ -45,7 +47,7 @@ class NewsDetailsScreenState extends State<NewsDetailsScreen> with SingleTickerP
   Widget build(BuildContext context) {
     return
       Scaffold(
-          appBar: AppBar(title: Text( Strings.result.tr()),),
+          appBar: AppBar(title: Text( Strings.lblNews.tr()),),
           body:
           SafeArea(
               child:
@@ -75,17 +77,25 @@ class NewsDetailsScreenState extends State<NewsDetailsScreen> with SingleTickerP
             ListView(
                 children: [
 
-                  widget.resultModel == null ? Container():
+                  widget.model == null ? Container():
                   Container(
                     width: double.infinity,
-                    height: AppDimensions.getHeight(context, 40),
+                    height: AppDimensions.getHeight(context, 35),
                     margin: EdgeInsets.all(10),
                     padding: EdgeInsets.all(5),
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    child:   Image.network('$imageDirURL${widget.resultModel!.processed_image_url}'),
+                    child:
+                    Image.network(widget.model!.imgUrl!,
+                      fit: BoxFit.cover,
+                      errorBuilder: (BuildContext context, Object exception, StackTrace? stackTrace) {
+                      return Image.asset(ProjectAssets.img.logo.path);
+                      },
+                    )
+
+
                   ),
 
 
@@ -101,13 +111,13 @@ class NewsDetailsScreenState extends State<NewsDetailsScreen> with SingleTickerP
                       mainAxisAlignment: MainAxisAlignment.start,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        AppText(text: Strings.report.tr(), size: 18, color: Colors.black,),
+                        AppText(text: widget.model!.title, size: 18, color: Colors.black,),
 
                         SizedBox(height: 5,),
 
                         Flexible(
                           child: SingleChildScrollView(scrollDirection: Axis.vertical,
-                              child: AppText(text: widget.resultModel!.statusReport, size: 14,)
+                              child: AppText(text: widget.model!.body, size: 14,)
                           ),
                         ),
                       ],

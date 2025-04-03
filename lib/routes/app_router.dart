@@ -1,12 +1,13 @@
 import 'package:auto_route/annotations.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/cupertino.dart';
+import '../domain/models/information_model.dart';
 import '../domain/models/processing_result.dart';
 import '../presentation/screens/auth/views/login_screen.dart';
 import '../presentation/screens/auth/views/register_screen.dart';
 import '../presentation/screens/home/views/home_screen.dart';
+import '../presentation/screens/informations/news_details_screen.dart';
 import '../presentation/screens/main/views/main_screen.dart';
-import '../presentation/screens/newsDetails/news_details_screen.dart';
 import '../presentation/screens/onboarding/onboarding_screen.dart';
 import '../presentation/screens/processingResult/views/processing_result_screen.dart';
 import '../presentation/screens/profile/profile_screen.dart';
@@ -141,6 +142,17 @@ class AppRouter extends _$AppRouter {
       initial: false,
       path: '/processingResult',
       page: ProcessingResultRoute.page,
+      keepHistory: true,
+      durationInMilliseconds: 500,
+      reverseDurationInMilliseconds: 500,
+      transitionsBuilder: TransitionsBuilders.fadeIn,
+    ),
+
+
+    CustomRoute(
+      initial: false,
+      path: '/infoDetails',
+      page: NewsDetailsRoute.page,
       keepHistory: true,
       durationInMilliseconds: 500,
       reverseDurationInMilliseconds: 500,
