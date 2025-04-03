@@ -31,7 +31,6 @@ dependencies:
   another_flushbar:
   animated_visibility:
   url_launcher:
-  json_annotation: ^4.0.1
 
 dev_dependencies:
   flutter_test:

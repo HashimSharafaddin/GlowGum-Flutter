@@ -27,7 +27,7 @@ class AppTheme {
         centerTitle: true,
         elevation: 0,
         iconTheme: IconThemeData(color: colorPrimaryDark),
-        titleTextStyle: TextStyle(fontSize: 25, color: colorPrimaryDark , fontFamily: 'Cairo',)
+        titleTextStyle: TextStyle(fontSize: 25, color: colorPrimaryDark , fontFamily: 'Cairo', fontWeight: FontWeight.w600)
       ),
       iconTheme: const IconThemeData(color: Colors.white),
       colorScheme: ThemeData().colorScheme.copyWith(
