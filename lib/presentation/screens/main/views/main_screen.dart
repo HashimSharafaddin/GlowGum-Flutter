@@ -17,33 +17,6 @@ import '../../uploadsHistory/bloc/history_bloc.dart';
 @RoutePage()
 class MainScreen extends StatelessWidget {
 
-// StatefulWidget {
-//   const MainScreen({super.key});
-//
-//
-//   @override
-//   MainScreenState createState() => MainScreenState();
-// }
-//
-// class MainScreenState extends State<MainScreen> with SingleTickerProviderStateMixin {
-//
-//    SharedPreferences preferences = GetIt.instance();
-//
-//    @override
-//    void didChangeDependencies() {
-//      super.didChangeDependencies();
-//      // This will be called when the locale changes (if the widget is a descendant
-//      // of EasyLocalizationProvider). Update the label here.
-//      setState(() {});
-//    }
-//
-//
-//   @override
-//   void initState()  {
-//     super.initState();
-//   }
-
-
   @override
   Widget build(BuildContext context) {
 
