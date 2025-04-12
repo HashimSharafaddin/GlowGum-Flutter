@@ -9,12 +9,12 @@ import '../../config/theme/gen/assets.gen.dart';
 
 class ScreenBackgroundCurved extends StatelessWidget {
 
-  bool topLeft;
-  bool bottomLeft;
-  bool bottomRight;
+  final bool topLeft;
+  final bool bottomLeft;
+  final bool bottomRight;
 
 
-  ScreenBackgroundCurved({this.topLeft = false, this.bottomLeft  = false, this.bottomRight  = false});
+  const ScreenBackgroundCurved({super.key, this.topLeft = false, this.bottomLeft  = false, this.bottomRight  = false});
 
 
   @override
@@ -25,36 +25,16 @@ class ScreenBackgroundCurved extends StatelessWidget {
         child: Directionality(
           textDirection: TextDirection.ltr,
           child:
-          // Stack(
-          //   children: [
-
               Column(
                 children: [
-
-
                   Flexible(
                     child: Row(
                       children: [
-
-                        topLeft?
-
-
-                            Container(
-                              // width: AppDimensions.getWidth(context, 30),
-                              child: Image.asset(ProjectAssets.img.bgTopLeft.path),
-                            )
-
-
-
-
-                            :Container(),
-                        Flexible(child: Container()
-
-                        )
+                        topLeft? Image.asset(ProjectAssets.img.bgTopLeft.path) :Container(),
+                        Flexible(child: Container())
                       ],
                     ),
                   ),
-
 
                   Spacer(),
 
@@ -62,26 +42,14 @@ class ScreenBackgroundCurved extends StatelessWidget {
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
-                    
                         bottomLeft? Image.asset(ProjectAssets.img.bgBottomLeft.path):Container(),
-                    
-                    
-                        // Image.asset(ProjectAssets.img.bgBottomLeft.path),
                         Expanded(child: Container()),
-                    
                         bottomRight? Image.asset(ProjectAssets.img.bgBottomRight.path):Container(),
-                    
-                        // Image.asset(ProjectAssets.img.bgBottomRight.path,)
                       ],
                     ),
                   ),
-
-
                 ],
               ),
-          //   ],
-          // )
-
       ),
     );
   }

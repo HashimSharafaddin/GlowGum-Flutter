@@ -27,7 +27,6 @@ import '../../uploadsHistory/bloc/history_bloc.dart';
 @RoutePage()
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
-
   @override
   HomeScreenState createState() => HomeScreenState();
 }
@@ -40,8 +39,9 @@ class HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateMi
   @override
   void initState()  {
     super.initState();
-    userDataModel = getUser();
-    BlocProvider.of<HistoryBloc>(context).add(HomeScreenStartEvent());
+    // userDataModel = getUser();
+    userDataModel = User(userId: '1', name: 'name');
+    BlocProvider.of<HistoryBloc>(context).add(const HomeScreenStartEvent());
 
 
   }
@@ -55,7 +55,7 @@ class HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateMi
               child:
               Stack(
                 children: [
-                  ScreenBackgroundCurved(topLeft: true, bottomRight: true,),
+                  const ScreenBackgroundCurved(topLeft: true, bottomRight: true,),
                   _pageBody()
                 ],
               )
@@ -73,7 +73,9 @@ class HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateMi
      return BlocConsumer<HistoryBloc, HistoryState>(
        listener: (context, scrnState) async {
          if (scrnState is HomeScreenStarted) {
-           userDataModel = getUser();
+           // userDataModel = getUser();
+           userDataModel = User(userId: '1', name: 'name');
+
          }
          if (scrnState is InformationListSuccess) {
            infoList.clear();
@@ -288,18 +290,22 @@ class HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateMi
                ListTile(
                  title: languageWidget(Strings.english.tr(), !isArabicLang) ,
                  onTap: () {
+                   Navigator.of(context).pop();
                    preferences.setBool(isArabic, false);
                    context.setLocale(Locale('en', 'US'));
-                   Navigator.of(context).pop();
+                   setState(() {});
                  },
                ),
                ListTile(
                  title: languageWidget(Strings.arabic.tr(), isArabicLang) ,
 
                  onTap: () {
+                   Navigator.of(context).pop();
+
                    preferences.setBool(isArabic, true);
                    context.setLocale(Locale('ar', 'EG'));
-                   Navigator.of(context).pop();
+                   // Navigator.of(context).pop();
+                   setState(() {});
                  },
                ),
                // Add more languages as needed

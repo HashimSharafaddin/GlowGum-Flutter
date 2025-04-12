@@ -21,8 +21,6 @@ showProgressDialog(BuildContext  context, String title){
 class CommonMethods {
 
 
-
-
   static void showMySnackBar(BuildContext context, Text text) {
 
     if(Platform.isAndroid){

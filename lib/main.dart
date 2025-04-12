@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'config/colors.dart';
 import 'injection_container.dart' as di;
+import 'package:glowgum_flutter/utils/shared_prefrences_helper.dart';
 
 void main() async {
 
@@ -19,13 +20,15 @@ void main() async {
 
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
 
+  var lngId = await getLangId();
+  var defaultLocale = lngId == 1 ? Locale('ar', 'EG') : Locale('en', 'US');
 
   runApp(
     EasyLocalization(
       supportedLocales: const [Locale('en', 'US'), Locale('ar', 'EG')],
-      startLocale: const Locale('ar', 'EG'),
+      startLocale: defaultLocale ,
       path: 'assets/translations', // Path to your JSON files
-      fallbackLocale:  const Locale('ar', 'EG') ,
+      fallbackLocale:  defaultLocale,
       child: DentalApp(),
     ),
   );

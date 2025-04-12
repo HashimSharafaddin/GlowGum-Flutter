@@ -10,9 +10,7 @@ class AppTheme {
       primaryColor: colorPrimary,
       focusColor: colorPrimary,
       dividerColor: Colors.transparent,
-
       fontFamily: 'Cairo',
-
       cardTheme:
       CardTheme(surfaceTintColor: Colors.white),
       textSelectionTheme: const TextSelectionThemeData(

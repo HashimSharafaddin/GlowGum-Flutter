@@ -260,8 +260,6 @@ class RegisterScreenState extends State<RegisterScreen> with SingleTickerProvide
                        BlocProvider.of<AuthBloc>(context).add(
                            RegisterNewUserEvent(
                                firstName:  firstName,
-                               // firstName:  uFNameTextCtrl.text,
-                               // lastName:  uLNameTextCtrl.text,
                                lastName: lastName,
                                mobile:   mobileTextCtrl.text,
                                email: emailTextCtrl.text,

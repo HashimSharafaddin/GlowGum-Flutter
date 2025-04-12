@@ -25,41 +25,24 @@ import '../../../sharedWidgets/screen_background_curved.dart';
 @RoutePage()
 class UploadImageScreen extends StatefulWidget {
   const UploadImageScreen({super.key});
-
-
   @override
   UploadImageScreenState createState() => UploadImageScreenState();
 }
 
 class UploadImageScreenState extends State<UploadImageScreen> with SingleTickerProviderStateMixin {
 
-   SharedPreferences preferences = GetIt.instance();
-
-
-  @override
-  void initState()  {
-    super.initState();
-    // BlocProvider.of<LevelsBloc>(context).add(UploadImageScreenStarted());
-
-  }
-
-
-
   @override
   Widget build(BuildContext context) {
     return
       Scaffold(
-
-          appBar: AppBar(title: Text(Strings.diagnosis.tr()),),
+          appBar: AppBar(title: Text(context.tr(Strings.diagnosis)),),
           body:
           SafeArea(
               child:
               Stack(
                 alignment: Alignment.center,
                 children: [
-
-                  ScreenBackgroundCurved(topLeft: true, bottomRight: true,),
-
+                  const ScreenBackgroundCurved(topLeft: true, bottomRight: true,),
                   Container(
                       alignment: Alignment.center,
                       padding: EdgeInsets.symmetric(horizontal: 10, vertical: 10),
@@ -68,18 +51,11 @@ class UploadImageScreenState extends State<UploadImageScreen> with SingleTickerP
                   ),
                 ],
               )
-
-
         )
       );
-
   }
 
-
-
   _pageBody(){
-
-
     return
       BlocConsumer<UploadImageBloc , UploadImageState>(
         listener: (context, uploadState) async {
