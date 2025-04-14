@@ -7,6 +7,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../config/colors.dart';
 import '../../../../config/constants.dart';
 import '../../../../config/strings.dart';
+import '../../../../config/theme/gen/assets.gen.dart';
 import '../../../../domain/models/processing_result.dart';
 import '../../../../routes/app_router.dart';
 import '../../../../utils/common_themes.dart';
@@ -93,7 +94,13 @@ class HistoryItemWidget extends StatelessWidget {
                               margin: EdgeInsets.symmetric(horizontal: 10),
                               height: 200,
                               decoration: BoxDecoration(borderRadius: BorderRadius.circular(10), color: Colors.white),
-                              child: Image.network('$imageDirURL${model.imagePath!}'),
+                              child:
+                              Image.network('$imageDirURL${model.imagePath!}',
+                                errorBuilder: (BuildContext context, Object exception, StackTrace? stackTrace) {
+                                  return Image.asset(ProjectAssets.img.logo.path);
+                                },
+                              )
+
                             ),
 
                             SizedBox(height: 5,),

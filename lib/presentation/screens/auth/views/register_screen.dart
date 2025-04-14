@@ -191,8 +191,7 @@ class RegisterScreenState extends State<RegisterScreen> with SingleTickerProvide
                      prefixIcon: Icon(Icons.person, color: colorGrey,),
                      action: TextInputAction.next,
                      validator: (value) {
-                       if (isValidFullName(value))
-                         return  Strings.enterValue.tr();
+                       if (!isValidFullName(value)) return  Strings.enterValue.tr();
                        return null;
                      },
                      onSaved: (newValue) {}),

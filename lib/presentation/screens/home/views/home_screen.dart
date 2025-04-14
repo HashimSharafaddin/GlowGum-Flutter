@@ -39,8 +39,8 @@ class HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateMi
   @override
   void initState()  {
     super.initState();
-    // userDataModel = getUser();
-    userDataModel = User(userId: '1', name: 'name');
+    userDataModel = getUser();
+    // userDataModel = User(userId: '1', name: 'name');
     BlocProvider.of<HistoryBloc>(context).add(const HomeScreenStartEvent());
 
 
@@ -73,8 +73,8 @@ class HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateMi
      return BlocConsumer<HistoryBloc, HistoryState>(
        listener: (context, scrnState) async {
          if (scrnState is HomeScreenStarted) {
-           // userDataModel = getUser();
-           userDataModel = User(userId: '1', name: 'name');
+           userDataModel = getUser();
+           // userDataModel = User(userId: '1', name: 'name');
 
          }
          if (scrnState is InformationListSuccess) {
