@@ -34,7 +34,7 @@ class SplashScreenState extends State<SplashScreen> with SingleTickerProviderSta
     super.initState();
 
     var isUserLoggedIn = prefs.getBool(isUserLoggedInPref) ?? false;
-    var isFirstOpen = prefs.getBool(isFirstOpenPref) ?? false;
+    var isFirstOpen = prefs.getBool(isFirstOpenPref) ?? true;
     Timer(const Duration(seconds: 2), () {
       if(!mounted) return;
       if (isUserLoggedIn) {
