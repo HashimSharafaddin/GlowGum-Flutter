@@ -39,8 +39,8 @@ class HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateMi
   @override
   void initState()  {
     super.initState();
-    userDataModel = getUser();
-    // userDataModel = User(userId: '1', name: 'name');
+    // userDataModel = getUser();
+    userDataModel = User(userId: '1', name: 'name');
     BlocProvider.of<HistoryBloc>(context).add(const HomeScreenStartEvent());
 
 
@@ -73,8 +73,8 @@ class HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateMi
      return BlocConsumer<HistoryBloc, HistoryState>(
        listener: (context, scrnState) async {
          if (scrnState is HomeScreenStarted) {
-           userDataModel = getUser();
-           // userDataModel = User(userId: '1', name: 'name');
+           // userDataModel = getUser();
+           userDataModel = User(userId: '1', name: 'name');
 
          }
          if (scrnState is InformationListSuccess) {
@@ -232,6 +232,7 @@ class HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateMi
               Container(
                   width: AppDimensions.getWidth(context, 25),
                   height: AppDimensions.getWidth(context, 25),
+                  padding: EdgeInsets.all(5),
                   decoration: BoxDecoration(borderRadius: BorderRadius.circular(15), boxShadow: getShadow(colorPrimaryLight.withOpacity(0.4))),
                   child :
 
@@ -256,8 +257,12 @@ class HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateMi
 
                     AppText(text:  model.title, size: 16, color: Colors.black,),
                     SizedBox(height: 10,),
-                    AppText(text: model.body, size: 14, color: Colors.black87,),
 
+
+                    // Text(model.body!, style: TextStyle(color: Colors.black87, fontSize: 14 ,  ) , overflow: TextOverflow.ellipsis, maxLines: 1,)
+                    //
+                    //
+                    //
                   ],
                 ),
               )
