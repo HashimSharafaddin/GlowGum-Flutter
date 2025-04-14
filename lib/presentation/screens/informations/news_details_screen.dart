@@ -20,11 +20,8 @@ import '../../sharedWidgets/screen_background_curved.dart';
 
 @RoutePage()
 class NewsDetailsScreen extends StatefulWidget {
-
   final InformationModel? model;
-
   const NewsDetailsScreen({super.key, this.model});
-
 
   @override
   NewsDetailsScreenState createState() => NewsDetailsScreenState();

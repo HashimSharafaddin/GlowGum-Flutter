@@ -22,7 +22,6 @@ class MainScreen extends StatelessWidget {
 
     return AutoTabsScaffold(
       backgroundColor: Colors.white,
-
       routes: const [
         HomeRoute(),
         UploadImageRoute(),
@@ -35,24 +34,18 @@ class MainScreen extends StatelessWidget {
           selectedLabelStyle: const TextStyle(color: colorPrimaryDark),
           selectedItemColor: colorPrimaryDark,
           onTap:(value) {
-
             if(value == tabsRouter.activeIndex){
               return;
             }
-
             tabsRouter.setActiveIndex(value);
 
-
             BlocProvider.of<UploadImageBloc>(context).add(const UploadScreenStartEvent());
-
             if(value==0){
               BlocProvider.of<HistoryBloc>(context).add(const HomeScreenStartEvent());
             }
-
             else if(value==2){
               BlocProvider.of<HistoryBloc>(context).add(const HistoryScreenStartEvent());
             }
-
           },
 
           items: [

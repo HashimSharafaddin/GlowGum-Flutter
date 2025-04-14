@@ -11,10 +11,8 @@ class InformationModel {
 
   InformationModel({
     this.title,
-    
     this.body,
     this.imgUrl,
-    
   });
 
 
