@@ -42,87 +42,95 @@ class NewsDetailsScreenState extends State<NewsDetailsScreen> with SingleTickerP
 
   @override
   Widget build(BuildContext context) {
-    return
-      Scaffold(
-          appBar: AppBar(title: Text( Strings.lblNews.tr()),),
-          body:
-          SafeArea(
-              child:
-              Stack(
-                children: [
-
-                  ScreenBackgroundCurved(topLeft: true, bottomRight: true,),
-
-                  Container(
-                      alignment: Alignment.center,
-                      padding: EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-                      width: double.infinity,
-                      child: _pageBody()
-                  ),
-                ],
-              )
-        )
-      );
-
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(Strings.lblNews.tr()),
+        elevation: 0,
+      ),
+      body: SafeArea(
+        child: Stack(
+          children: [
+            const ScreenBackgroundCurved(topLeft: true, bottomRight: true),
+            Container(
+              alignment: Alignment.center,
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+              width: double.infinity,
+              child: _pageBody(),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
 
 
 
   _pageBody(){
-          return
-            ListView(
-                children: [
-
-                  widget.model == null ? Container():
-                  Container(
-                    width: double.infinity,
-                    height: AppDimensions.getHeight(context, 35),
-                    margin: EdgeInsets.all(10),
-                    padding: EdgeInsets.all(5),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child:
-                    Image.network(widget.model!.imgUrl!,
-                      fit: BoxFit.cover,
-                      errorBuilder: (BuildContext context, Object exception, StackTrace? stackTrace) {
-                      return Image.asset(ProjectAssets.img.logo.path);
-                      },
-                    )
-
-
-                  ),
-
-
-                  Container(
-                    height: AppDimensions.getHeight(context, 33),
-                    width: double.infinity,
-                    margin: EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-                    padding: EdgeInsets.all(5),
-                    decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(10),),
-                    child:
-                    Column(
-
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        AppText(text: widget.model!.title, size: 18, color: Colors.black,),
-
-                        SizedBox(height: 5,),
-
-                        Flexible(
-                          child: SingleChildScrollView(scrollDirection: Axis.vertical,
-                              child: AppText(text: widget.model!.body, size: 14,)
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-
-                ]
-            );
-
+    return ListView(
+      padding: const EdgeInsets.only(bottom: 24),
+      children: [
+        if (widget.model != null) ...[
+          Container(
+            width: double.infinity,
+            height: AppDimensions.getHeight(context, 34),
+            margin: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(16),
+              boxShadow: [
+                BoxShadow(
+                  color: colorPrimaryDark.withOpacity(0.06),
+                  blurRadius: 12,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(16),
+              child: Image.network(
+                widget.model!.imgUrl!,
+                fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) => Image.asset(ProjectAssets.img.logo.path),
+              ),
+            ),
+          ),
+          Container(
+            width: double.infinity,
+            margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(16),
+              boxShadow: [
+                BoxShadow(
+                  color: colorPrimaryDark.withOpacity(0.06),
+                  blurRadius: 12,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AppText(
+                  text: widget.model!.title,
+                  size: 20,
+                  color: colorPrimaryDark,
+                  isBold: true,
+                ),
+                const SizedBox(height: 12),
+                AppText(
+                  text: widget.model!.body,
+                  size: 14,
+                  color: Colors.black87,
+                ),
+              ],
+            ),
+          ),
+        ],
+      ],
+    );
   }
 }

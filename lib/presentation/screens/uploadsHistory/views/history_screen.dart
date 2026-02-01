@@ -58,24 +58,35 @@ class HistoryScreenState extends State<HistoryScreen> with SingleTickerProviderS
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: AppBar(title: Text(Strings.prev_diagnosis.tr()),),
-
-        body: SafeArea(
-            child: Stack(
+      appBar: AppBar(
+        title: Text(Strings.prev_diagnosis.tr()),
+        elevation: 0,
+      ),
+      body: SafeArea(
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            const ScreenBackgroundCurved(topLeft: true, bottomRight: true),
+            if (isDataError) _noDataWidget(),
+            Container(
               alignment: Alignment.center,
-              children: [
-                ScreenBackgroundCurved(topLeft: true, bottomRight: true,),
-                isDataError ? _noDataWidget() :Container(),
-                Container(
-                    alignment: Alignment.center,
-                    padding: EdgeInsets.all(5),
-                    width: double.infinity,
-                    child: _pageBody()),
-
-                isLoading? Center(child: CircularProgressIndicator()) : Container()
-              ],
-            )
-        )
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              width: double.infinity,
+              child: _pageBody(),
+            ),
+            if (isLoading)
+              Container(
+                color: Colors.white.withOpacity(0.6),
+                child: const Center(
+                  child: CircularProgressIndicator(
+                    color: colorPrimary,
+                    strokeWidth: 2.5,
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
     );
   }
 
@@ -128,7 +139,7 @@ class HistoryScreenState extends State<HistoryScreen> with SingleTickerProviderS
                   child: ListView.builder(
                     itemCount: historyList.length,
                     shrinkWrap: true,
-                    padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 1),
+                    padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 1),
                     scrollDirection: Axis.vertical,
                     itemBuilder: (context, index) {
                       return HistoryItemWidget(model : historyList[index], userData: userData!);
@@ -148,36 +159,36 @@ class HistoryScreenState extends State<HistoryScreen> with SingleTickerProviderS
   _noDataWidget() {
     return Center(
       child: Container(
-          color: Colors.transparent,
-          padding: EdgeInsets.symmetric(horizontal: 30),
-          margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-          width: double.infinity,
-          child:
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Container(
-                  margin: EdgeInsets.symmetric(vertical: 15, horizontal: 30),
-                  width: AppDimensions.getWidth(context, 30),
-                  height: AppDimensions.getWidth(context, 30),
-                  child : Image.asset(ProjectAssets.img.icNodata.path)),
-
-              Padding(
-                padding: EdgeInsets.symmetric(vertical: 5),
-                child: AppText(text:  Strings.noData.tr(), color: colorPrimaryDark, size:  18,),
+        color: Colors.transparent,
+        padding: const EdgeInsets.symmetric(horizontal: 32),
+        margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Container(
+              margin: const EdgeInsets.symmetric(vertical: 16),
+              width: AppDimensions.getWidth(context, 32),
+              height: AppDimensions.getWidth(context, 32),
+              child: Image.asset(ProjectAssets.img.icNodata.path),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: AppText(
+                text: Strings.noData.tr(),
+                color: colorPrimaryDark,
+                size: 18,
+                isBold: true,
               ),
-      
-              SizedBox(height: 10,),
-
-              MainButton(
-                  text: Strings.retry.tr(),
-                  suffixWidget: Icon(Icons.refresh, color: Colors.white),
-                  onTap: () {
-                    _refreshData();
-                  }
-                  )
-            ])
+            ),
+            const SizedBox(height: 20),
+            MainButton(
+              text: Strings.retry.tr(),
+              suffixWidget: const Icon(Icons.refresh_rounded, color: Colors.white, size: 20),
+              onTap: _refreshData,
+            ),
+          ],
+        ),
       ),
     );
   }

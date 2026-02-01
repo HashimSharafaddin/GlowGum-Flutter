@@ -40,24 +40,6 @@ class OnBoardingWidgetOne extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
 
-
-                // Row(
-                //   children: [
-                //
-                //
-                //     Container(
-                //       // width: AppDimensions.getWidth(context, 30),
-                //       child: Image.asset(ProjectAssets.img.bgTopLeft.path),
-                //     ),
-                //
-                //
-                //  ,
-                //
-                //
-                //   ],
-                // ),
-
-
                 Container(
                     margin: EdgeInsets.symmetric(
                         vertical: AppDimensions.getHeight(context, 3),

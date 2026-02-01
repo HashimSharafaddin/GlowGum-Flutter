@@ -9,7 +9,6 @@ import '../../../config/app_dimensions.dart';
 import '../../../config/theme/gen/assets.gen.dart';
 import '../../../routes/app_router.dart';
 import '../../../utils/shared_prefrences_helper.dart';
-import '../../sharedWidgets/screen_background_curved.dart';
 import 'onboarding_widget_one.dart';
 import 'onboarding_widget_three.dart';
 import 'onboarding_widget_two.dart';
@@ -86,32 +85,42 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
 
             Positioned.directional(
-                textDirection: TextDirection.rtl,
-                bottom: AppDimensions.getHeight(context, 7),
-                end: 0, start: 0,
-                child:
-                InkWell(
-                  child: Container(
-                    width: AppDimensions.getWidth(context, 30),
-                    height: AppDimensions.getWidth(context, 30),
-                    decoration: BoxDecoration(image: DecorationImage(fit: BoxFit.contain, image: AssetImage(ProjectAssets.img.btnNex2t.path))),
+              textDirection: TextDirection.rtl,
+              bottom: AppDimensions.getHeight(context, 8),
+              end: 0,
+              start: 0,
+              child: Center(
+                child: Material(
+                  color: Colors.transparent,
+                  child: InkWell(
+                    onTap: () {
+                      if (selectedIndex == 2) {
+                        SharedPreferences prefs = di.locator();
+                        prefs.setBool(isFirstOpenPref, false);
+                        context.pushRoute(const LoginRoute());
+                      } else {
+                        selectedIndex++;
+                        setState(() {});
+                      }
+                    },
+                    borderRadius: BorderRadius.circular(20),
+                    child: Ink(
+                      child: Container(
+                        width: AppDimensions.getWidth(context, 30),
+                        height: AppDimensions.getWidth(context, 30),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(20),
+                          image: DecorationImage(
+                            fit: BoxFit.cover,
+                            image: AssetImage(ProjectAssets.img.btnNex2t.path),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
                 ),
-
-                onTap: () {
-
-                  if(selectedIndex==2){
-                    SharedPreferences prefs = di.locator();
-                    prefs.setBool(isFirstOpenPref, false);
-                    context.pushRoute(const LoginRoute());
-                  }
-                  else {
-                    selectedIndex ++;
-                    setState(() {});
-                  }
-
-                },
-              )
-          ),
+              ),
+            ),
         ],
       );
   }

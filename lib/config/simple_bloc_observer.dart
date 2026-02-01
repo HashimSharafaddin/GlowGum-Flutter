@@ -1,22 +1,47 @@
-import 'package:bloc/bloc.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
-// used to track the events on blocks
 class SimpleBlocObserver extends BlocObserver {
   @override
-  void onEvent(Bloc bloc, Object? event) {
-    super.onEvent(bloc, event);
-    print('${bloc.runtimeType} $event');
+  void onCreate(BlocBase<dynamic> bloc) {
+    super.onCreate(bloc);
+    if (kDebugMode) {
+      debugPrint('onCreate: ${bloc.runtimeType}');
+    }
   }
 
   @override
-  void onError(BlocBase bloc, Object error, StackTrace stackTrace) {
-    print('${bloc.runtimeType} $error');
+  void onEvent(Bloc<dynamic, dynamic> bloc, Object? event) {
+    super.onEvent(bloc, event);
+    if (kDebugMode) {
+      debugPrint('onEvent: ${bloc.runtimeType}, event: $event');
+    }
+  }
+
+  @override
+  void onChange(BlocBase<dynamic> bloc, Change<dynamic> change) {
+    super.onChange(bloc, change);
+    if (kDebugMode) {
+      debugPrint(
+        'onChange: ${bloc.runtimeType}, current: ${change.currentState}, next: ${change.nextState}',
+      );
+    }
+  }
+
+  @override
+  void onError(BlocBase<dynamic> bloc, Object error, StackTrace stackTrace) {
+    if (kDebugMode) {
+      debugPrint('onError: ${bloc.runtimeType}, error: $error');
+      debugPrint(stackTrace.toString());
+    }
     super.onError(bloc, error, stackTrace);
   }
 
   @override
-  void onTransition(Bloc bloc, Transition transition) {
-    super.onTransition(bloc, transition);
-    print(transition);
+  void onClose(BlocBase<dynamic> bloc) {
+    super.onClose(bloc);
+    if (kDebugMode) {
+      debugPrint('onClose: ${bloc.runtimeType}');
+    }
   }
 }

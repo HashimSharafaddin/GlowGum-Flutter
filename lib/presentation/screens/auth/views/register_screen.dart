@@ -42,6 +42,7 @@ class RegisterScreenState extends State<RegisterScreen> with SingleTickerProvide
    var mobileTextCtrl = TextEditingController();
    var emailTextCtrl = TextEditingController();
    var uPasswordTextCtrl = TextEditingController();
+   var confirmPasswordTextCtrl = TextEditingController();
 
 
 
@@ -131,19 +132,24 @@ class RegisterScreenState extends State<RegisterScreen> with SingleTickerProvide
                      children: [
 
                        const SizedBox(height: 25,),
-
                        AppLogoHorizontal(),
-                       const SizedBox(height: 30,),
-                       Center(child: AppText(text: Strings.register.tr() , size: 35, color: Colors.black,)),
-                       // const SizedBox(height: 15,),
 
+                       const SizedBox(height: 20,),
+                       Center(
+                         child: AppText(
+                           text: Strings.register.tr(),
+                           size: 28,
+                           color: colorPrimaryDark,
+                           isBold: true,
+                         ),
+                       ),
                      ]),
 
-                 Flexible(flex: 1, child: Container()),
+                 const SizedBox(height: 8),
 
 
 
-                 Flexible(flex: 9,
+                 Flexible(flex: 10,
                    child:
                    ListView(
                        shrinkWrap: true,
@@ -153,9 +159,8 @@ class RegisterScreenState extends State<RegisterScreen> with SingleTickerProvide
                    ),
                  ),
 
-                 Flexible(flex: 1, child: footerWidget()),
 
-                 // footerWidget(),
+
 
                  const SizedBox(height: 5,),
 
@@ -170,147 +175,176 @@ class RegisterScreenState extends State<RegisterScreen> with SingleTickerProvide
 
 
    _credentialsFields(){
-
-
      return
-       Padding(          
-         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-         child: Form(
-           key: _formKey,
-           child: Column(
+       Padding(
+         padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 12),
+         child: Container(
+           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+           decoration: BoxDecoration(
+             color: Colors.white,
+             borderRadius: BorderRadius.circular(20),
+             boxShadow: [
+               BoxShadow(
+                 color: colorPrimaryDark.withOpacity(0.06),
+                 blurRadius: 16,
+                 offset: const Offset(0, 4),
+               ),
+             ],
+           ),
+           child: Form(
+             key: _formKey,
+             child: Column(
                mainAxisAlignment: MainAxisAlignment.center,
                crossAxisAlignment: CrossAxisAlignment.center,
                children: [
-
-
-                 const SizedBox(height: 5,),
-
+                 const SizedBox(height: 8),
                  CustomInputWidget(
-                     kController: uFNameTextCtrl,
-                     hintText: Strings.name.tr(),
-                     prefixIcon: Icon(Icons.person, color: colorGrey,),
-                     action: TextInputAction.next,
-                     validator: (value) {
-                       if (!isValidFullName(value)) return  Strings.enterValue.tr();
-                       return null;
-                     },
-                     onSaved: (newValue) {}),
-         
-                 const SizedBox(height: 15),
-         
+                   kController: uFNameTextCtrl,
+                   hintText: Strings.name.tr(),
+                   prefixIcon: const Icon(Icons.person_outline, color: colorGrey),
+                   action: TextInputAction.next,
+                   validator: (value) {
+                     if (!isValidFullName(value)) return Strings.enterValue.tr();
+                     return null;
+                   },
+                   onSaved: (newValue) {}),
+                 const SizedBox(height: 14),
                  CustomInputWidget(
-                     kController: emailTextCtrl,
-                     hintText: Strings.email.tr(),
-                     action: TextInputAction.next,
-                     keyboardType: TextInputType.emailAddress,
-                     prefixIcon: Icon(Icons.mail, color: colorGrey,),
-                     validator: (value) {
-                       if (value == null || value.isEmpty) {
-                         return  Strings.enterValue.tr();
-                       }
-                       else if (!RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$').hasMatch(value)) {
-                         return  Strings.enterValue.tr();
-                       }
-         
-                       return null;
+                   kController: emailTextCtrl,
+                   hintText: Strings.email.tr(),
+                   action: TextInputAction.next,
+                   keyboardType: TextInputType.emailAddress,
+                   prefixIcon: const Icon(Icons.mail_outline, color: colorGrey),
+                   validator: (value) {
+                     if (value == null || value.isEmpty) return Strings.enterValue.tr();
+                     if (!RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$').hasMatch(value)) {
+                       return Strings.enterValue.tr();
                      }
-                     ),
-         
-                 const SizedBox(height: 15),
-         
-                 CustomInputWidget(
-                     kController: mobileTextCtrl,
-                     action: TextInputAction.next,
-                     hintText: Strings.mobile.tr(),
-                     prefixIcon: Icon(Icons.phone_android_sharp, color: colorGrey,),
-                     validator: (value) {
-                       if (value == null || value.isEmpty) return  Strings.enterValue.tr();
-                       return null;
-                     },
-                     keyboardType: TextInputType.number
+                     return null;
+                   },
                  ),
-         
-         
-                 const SizedBox(height: 15),
-         
-         
+                 const SizedBox(height: 14),
                  CustomInputWidget(
-                     kController: uPasswordTextCtrl,
-                     obscureText: true,
-                     prefixIcon: const Icon(Icons.lock, color: colorGrey,),
-                     hintText: Strings.password.tr(),
-                     validator: (value) {
-                       if (value == null || value.isEmpty) return Strings.enterValue.tr();
-                       if (value.length<6) return Strings.passwordLengthMsg.tr();
-                       return null;
-                     }),
+                   kController: mobileTextCtrl,
+                   action: TextInputAction.next,
+                   hintText: Strings.mobile.tr(),
+                   prefixIcon: const Icon(Icons.phone_android, color: colorGrey),
+                   validator: (value) {
+                     if (value == null || value.isEmpty) return Strings.enterValue.tr();
+                     return null;
+                   },
+                   keyboardType: TextInputType.number,
+                 ),
+                 const SizedBox(height: 14),
+                 CustomInputWidget(
+                   kController: uPasswordTextCtrl,
+                   obscureText: true,
+                   prefixIcon: const Icon(Icons.lock_outline, color: colorGrey),
+                   hintText: Strings.password.tr(),
+                   validator: (value) {
+                     if (value == null || value.isEmpty) return Strings.enterValue.tr();
+                     if (value.length < 8) return Strings.passwordLengthMsg.tr();
+                     return null;
+                   },
+                 ),
+
+                 const SizedBox(height: 10),
+
+                 CustomInputWidget(
+                   kController: confirmPasswordTextCtrl,
+                   obscureText: true,
+                   prefixIcon: const Icon(Icons.lock_outline, color: colorGrey),
+                   hintText: Strings.confirmPassword.tr(),
+                   validator: (value) {
+                     if (value == null || value.isEmpty) return Strings.enterValue.tr();
+                     if (value.length < 8) return Strings.passwordLengthMsg.tr();
+                     if (value != uPasswordTextCtrl.text) return Strings.passwordMismatchMsg.tr();
+                     return null;
+                   },
+                 ),
+                 const SizedBox(height: 24),
+
+
+                 Material(
+                   color: Colors.transparent,
+                   child: InkWell(
+                     onTap: () {
+                       if (_formKey.currentState!.validate()) {
+                         List<String> nameParts = uFNameTextCtrl.text.split(' ');
+                         String firstName = nameParts.first;
+                         String lastName = nameParts.length > 1 ? nameParts.last : '';
+                         FocusManager.instance.primaryFocus?.unfocus();
+                         BlocProvider.of<AuthBloc>(context).add(
+                           RegisterNewUserEvent(
+                             firstName: firstName,
+                             lastName: lastName,
+                             mobile: mobileTextCtrl.text,
+                             email: emailTextCtrl.text,
+                             password: uPasswordTextCtrl.text,
+                           ),
+                         );
+                       }
+                     },
+                     borderRadius: BorderRadius.circular(16),
+                     child: Ink(
+                       child: Container(
+                         width: AppDimensions.getWidth(context, 20),
+                         height: AppDimensions.getWidth(context, 20),
+                         decoration: BoxDecoration(
+                           borderRadius: BorderRadius.circular(16),
+                           // boxShadow: [
+                           //   BoxShadow(
+                           //     color: colorPrimary.withOpacity(0.3),
+                           //     blurRadius: 12,
+                           //     offset: const Offset(0, 4),
+                           //   ),
+                           // ],
+                           image: DecorationImage(
+                             fit: BoxFit.cover,
+                             image: AssetImage(ProjectAssets.img.btnNext1.path),
+                           ),
+                         ),
+                       ),
+                     ),
+                   ),
+                 ),
 
                  const SizedBox(height: 20),
 
-                 InkWell(
-                   onTap: () {
 
-                     if (_formKey.currentState!.validate()) {
-                       List<String> nameParts = uFNameTextCtrl.text.split(' '); // Split the string by spaces
-                       String firstName = nameParts.first;
-                       String lastName = nameParts.length > 1 ? nameParts.last : '';
+                 Row(
+                   mainAxisAlignment: MainAxisAlignment.center,
+                   crossAxisAlignment: CrossAxisAlignment.center,
+                   children: [
+                     AppText(text: Strings.loginLbl.tr(), size: 15, color: colorPrimaryDark),
+                     const SizedBox(width: 6),
+                     Material(
+                       color: Colors.transparent,
+                       child: InkWell(
+                         onTap: () => context.pushRoute(LoginRoute()),
+                         borderRadius: BorderRadius.circular(8),
+                         child: Padding(
+                           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+                           child: AppText(
+                             text: Strings.login.tr(),
+                             size: 16,
+                             color: colorPrimary,
+                             isBold: true,
+                           ),
+                         ),
+                       ),
+                     ),
+                   ],
+                 ),
 
-                       FocusManager.instance.primaryFocus?.unfocus();
-                       BlocProvider.of<AuthBloc>(context).add(
-                           RegisterNewUserEvent(
-                               firstName:  firstName,
-                               lastName: lastName,
-                               mobile:   mobileTextCtrl.text,
-                               email: emailTextCtrl.text,
-                               password: uPasswordTextCtrl.text));
-                     }
-                   },
-                   child: Container(
-                     width: AppDimensions.getWidth(context, 20),
-                     height: AppDimensions.getWidth(context, 20),
-                     decoration: BoxDecoration(
 
-                         image: DecorationImage(fit: BoxFit.fill, image: AssetImage(ProjectAssets.img.btnNext1.path))),
-                   ),
-                 )
-         
-               ]
+
+               ],
+             ),
            ),
          ),
        );
-
    }
-
-
-
-
-
-   footerWidget(){
-     return
-       Container(
-           padding: EdgeInsets.all(5),
-           margin: EdgeInsets.symmetric(vertical: 5,horizontal: 8),
-           child:
-           Row(
-             mainAxisAlignment: MainAxisAlignment.center,
-             crossAxisAlignment: CrossAxisAlignment.center,
-             children: [
-               AppText(text: Strings.loginLbl.tr(), size: 16, color: Colors.black ),
-               SizedBox(width: 5,),
-
-               InkWell(child: AppText(text: Strings.login.tr(), size: 18, color: colorPrimary, ),
-                 onTap: () {
-                 context.pushRoute(LoginRoute());
-                 },
-               ),
-
-             ],
-           )
-
-       );
-   }
-
-
 
 
 

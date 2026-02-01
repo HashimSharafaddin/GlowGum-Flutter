@@ -61,26 +61,24 @@ class ProfileScreenState extends State<ProfileScreen> with SingleTickerProviderS
 
   @override
   Widget build(BuildContext context) {
-
-    return  Scaffold(
-        appBar: AppBar(title: Text(Strings.profile.tr())),
-        body:
-        SafeArea(
-            child:
-            Stack(
-              children: [
-                ScreenBackgroundCurved(topLeft: true, bottomLeft: true,),
-                Container(
-                    alignment: Alignment.center,
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                    width: double.infinity,
-                    child: _pageBody(context)
-                ),
-              ],
-            )
-        )
-
-
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(Strings.profile.tr()),
+        elevation: 0,
+      ),
+      body: SafeArea(
+        child: Stack(
+          children: [
+            const ScreenBackgroundCurved(topLeft: true, bottomLeft: true),
+            Container(
+              alignment: Alignment.center,
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+              width: double.infinity,
+              child: _pageBody(context),
+            ),
+          ],
+        ),
+      ),
     );
   }
 
@@ -121,11 +119,28 @@ class ProfileScreenState extends State<ProfileScreen> with SingleTickerProviderS
                mainAxisSize: MainAxisSize.max,
                children: [
 
-                 SizedBox(height: 25,),
-
-                 Icon(CupertinoIcons.profile_circled, size:70, color: Colors.white,),
-
-                 SizedBox(height: 30,),
+                 const SizedBox(height: 24),
+                 Container(
+                   width: 88,
+                   height: 88,
+                   decoration: BoxDecoration(
+                     color: colorPrimary.withOpacity(0.2),
+                     shape: BoxShape.circle,
+                     boxShadow: [
+                       BoxShadow(
+                         color: colorPrimary.withOpacity(0.2),
+                         blurRadius: 16,
+                         offset: const Offset(0, 4),
+                       ),
+                     ],
+                   ),
+                   child: Icon(
+                     CupertinoIcons.person_crop_circle_fill,
+                     size: 48,
+                     color: colorPrimary,
+                   ),
+                 ),
+                 const SizedBox(height: 28),
 
 
                  Flexible(
@@ -154,16 +169,28 @@ class ProfileScreenState extends State<ProfileScreen> with SingleTickerProviderS
 
 
      return
-       Padding(          
-         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-         child: Form(
-           key: _formKey,
-           child: Column(
+       Padding(
+         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+         child: Container(
+           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+           decoration: BoxDecoration(
+             color: Colors.white,
+             borderRadius: BorderRadius.circular(20),
+             boxShadow: [
+               BoxShadow(
+                 color: colorPrimaryDark.withOpacity(0.06),
+                 blurRadius: 16,
+                 offset: const Offset(0, 4),
+               ),
+             ],
+           ),
+           child: Form(
+             key: _formKey,
+             child: Column(
                mainAxisAlignment: MainAxisAlignment.center,
                crossAxisAlignment: CrossAxisAlignment.center,
                children: [
-                 const SizedBox(height: 5,),
-
+                 const SizedBox(height: 8),
                  CustomInputWidget(
                      kController: uFNameTextCtrl,
                      hintText: Strings.name.tr(),
@@ -214,17 +241,17 @@ class ProfileScreenState extends State<ProfileScreen> with SingleTickerProviderS
          
                  const SizedBox(height: 10),
          
-                 isEdit ? _passwordFieldsWidget() : Container(),
+                  isEdit ? _passwordFieldsWidget() : Container(),
 
                  Padding(
-                   padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 10),
+                   padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 10),
                    child: _buttonsWidget(),
                  )
-               ]
+               ],
+             ),
            ),
          ),
        );
-
    }
 
 

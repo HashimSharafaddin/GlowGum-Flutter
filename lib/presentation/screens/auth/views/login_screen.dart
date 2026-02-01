@@ -1,20 +1,13 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:glowgum_flutter/presentation/screens/auth/bloc/auth_bloc.dart';
 import 'package:glowgum_flutter/presentation/sharedWidgets/app_logo_horizontal.dart';
-import 'package:glowgum_flutter/presentation/sharedWidgets/main_button.dart';
 import 'package:glowgum_flutter/routes/app_router.dart';
 import 'package:glowgum_flutter/utils/shared_prefrences_helper.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/cupertino.dart';
-// import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-// import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart';
-
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
 import '../../../../config/app_dimensions.dart';
 import '../../../../config/colors.dart';
 import '../../../../config/strings.dart';
@@ -114,30 +107,38 @@ class LoginScreenState extends State<LoginScreen> with SingleTickerProviderState
 
 
 
-           Column(
-           mainAxisAlignment: MainAxisAlignment.center,
-           crossAxisAlignment: CrossAxisAlignment.center,
-           children: [
 
-             const SizedBox(height: 25,),
+                   Column(
+                       mainAxisAlignment: MainAxisAlignment.center,
+                       crossAxisAlignment: CrossAxisAlignment.center,
+                       children: [
 
-             AppLogoHorizontal(),
+                         const SizedBox(height: 25,),
 
-             const SizedBox(height: 30,),
+                         AppLogoHorizontal(),
 
-             Center(child: AppText(text: Strings.login.tr(), size: 35, color: Colors.black,)),
+                         const SizedBox(height: 30,),
 
-             const SizedBox(height: 15,),
+                         Center(
+                           child: AppText(
+                             text: Strings.login.tr(),
+                             size: 28,
+                             color: colorPrimaryDark,
+                             isBold: true,
+                           ),
+                         ),
+                         const SizedBox(height: 20,),
+                       ]
 
-           ]),
+                   ),
 
 
-           Flexible(flex: 1, child: Container()),
+                   Flexible(flex: 1, child: Container()),
 
 
 
                    Flexible(
-                     flex: 5,
+                     flex: 7,
                      child:
                      ListView(
                          shrinkWrap: true,
@@ -146,8 +147,6 @@ class LoginScreenState extends State<LoginScreen> with SingleTickerProviderState
                    ),
 
 
-
-                   Flexible(flex: 1, child: footerWidget()),
 
 
                    SizedBox(height: 5,)
@@ -163,90 +162,118 @@ class LoginScreenState extends State<LoginScreen> with SingleTickerProviderState
    _credentialsFields(){
      return
        Padding(
-         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-         child: Form(
-           key: _formKey,
-           child: Column(
+         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+         child: Container(
+           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+           decoration: BoxDecoration(
+             color: Colors.white,
+             borderRadius: BorderRadius.circular(20),
+             boxShadow: [
+               BoxShadow(
+                 color: colorPrimaryDark.withOpacity(0.06),
+                 blurRadius: 16,
+                 offset: const Offset(0, 4),
+               ),
+             ],
+           ),
+           child: Form(
+             key: _formKey,
+             child: Column(
                mainAxisAlignment: MainAxisAlignment.center,
                mainAxisSize: MainAxisSize.min,
                crossAxisAlignment: CrossAxisAlignment.center,
                children: [
-
-
-                 const SizedBox(height: 5,),
-
+                 const SizedBox(height: 8),
                  CustomInputWidget(
-                     kController: uNameTextCtrl,
-                     keyboardType: TextInputType.emailAddress,
-                     prefixIcon: const Icon(Icons.person, color: colorGrey,),
-                     hintText: Strings.emailOrMobile.tr(),
-                     // hintText: Strings.emailOrMobile,
-                     validator: (value) {
-                       if (value == null || value.isEmpty) return Strings.enterValue.tr();
-                       return null;
-                     },
-                 ),
-
-                 SizedBox(height: 15,),
-
-                 CustomInputWidget(
-                     kController: uPasswordTextCtrl,
-                     obscureText: true,
-                     prefixIcon: const Icon(Icons.lock, color: colorGrey,),
-                     hintText: Strings.password.tr(),
-                     validator: (value) {
-                       if (value == null || value.isEmpty) return Strings.enterValue.tr();
-                       return null;
-                     },
-                 ),
-
-                 const SizedBox(height: 15,),
-
-                 InkWell(
-                   onTap: () {
-                     if(_formKey.currentState!.validate()){
-                       BlocProvider.of<AuthBloc>(context).add(LoginUserEvent(email: uNameTextCtrl.text, password: uPasswordTextCtrl.text));
-                     }
+                   kController: uNameTextCtrl,
+                   keyboardType: TextInputType.emailAddress,
+                   prefixIcon: const Icon(Icons.person_outline, color: colorGrey),
+                   hintText: Strings.emailOrMobile.tr(),
+                   validator: (value) {
+                     if (value == null || value.isEmpty) return Strings.enterValue.tr();
+                     return null;
                    },
-                   child: Container(
-                     width: AppDimensions.getWidth(context, 20),
-                     height: AppDimensions.getWidth(context, 20),
-                     decoration: BoxDecoration(
-                         image: DecorationImage(fit: BoxFit.fill, image: AssetImage(ProjectAssets.img.btnNext1.path))),
+                 ),
+                 const SizedBox(height: 16),
+                 CustomInputWidget(
+                   kController: uPasswordTextCtrl,
+                   obscureText: true,
+                   prefixIcon: const Icon(Icons.lock_outline, color: colorGrey),
+                   hintText: Strings.password.tr(),
+                   validator: (value) {
+                     if (value == null || value.isEmpty) return Strings.enterValue.tr();
+                     return null;
+                   },
+                 ),
+
+                 const SizedBox(height: 24),
+
+                 Material(
+                   color: Colors.transparent,
+                   child: InkWell(
+                     onTap: () {
+                       if (_formKey.currentState!.validate()) {
+                         BlocProvider.of<AuthBloc>(context).add(LoginUserEvent(email: uNameTextCtrl.text, password: uPasswordTextCtrl.text));
+                       }
+                     },
+                     borderRadius: BorderRadius.circular(16),
+                     child: Ink(
+                       child: Container(
+                         width: AppDimensions.getWidth(context, 20),
+                         height: AppDimensions.getWidth(context, 20),
+                         decoration: BoxDecoration(
+                           borderRadius: BorderRadius.circular(16),
+                           image: DecorationImage(
+                             fit: BoxFit.cover,
+                             image: AssetImage(ProjectAssets.img.btnNext1.path),
+                           ),
+                         ),
+                       ),
+                     ),
                    ),
-                 )
+                 ),
 
 
-               ]
+                 const SizedBox(height: 24),
+
+
+                 Row(
+                   mainAxisAlignment: MainAxisAlignment.center,
+                   crossAxisAlignment: CrossAxisAlignment.center,
+                   children: [
+                     AppText(text: Strings.registerLbl.tr(), size: 15, color: colorPrimaryDark),
+                     const SizedBox(width: 6),
+                     Material(
+                       color: Colors.transparent,
+                       child: InkWell(
+                         onTap: () => context.pushRoute(const RegisterRoute()),
+                         borderRadius: BorderRadius.circular(8),
+                         child: Padding(
+                           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+                           child: AppText(
+                             text: Strings.register.tr(),
+                             size: 16,
+                             color: colorPrimary,
+                             isBold: true,
+                           ),
+                         ),
+                       ),
+                     ),
+                   ],
+                 ),
+
+
+
+               ],
+             ),
            ),
          ),
        );
-
    }
 
 
 
-   footerWidget(){
-     return
-       Container(
-           margin: const EdgeInsets.symmetric(vertical: 15,horizontal: 8),
-           child:
 
-           Row(
-             mainAxisAlignment: MainAxisAlignment.center,
-             crossAxisAlignment: CrossAxisAlignment.center,
-             children: [
-               AppText(text: Strings.registerLbl.tr(), size: 16, color: Colors.black ),
-               const SizedBox(width: 5,),
-               InkWell(child: AppText(text: Strings.register.tr(), size: 18, color: colorPrimary, ),
-                 onTap: () {
-                   context.pushRoute(const RegisterRoute());
-                 },
-               ),
-             ],
-           )
-       );
-   }
 
 
 }

@@ -1,22 +1,29 @@
 {
-  "infoListJson":
-  [
+  "infoListJson": [
     {
-      "title":"Title 1",
-      "body":"Body 1",
-      "imgUrl":""
+      "title": "What Is Gum Disease?",
+      "body": "Gum disease (periodontal disease) is inflammation and infection of the gums and the tissues that support your teeth. It has two main stages: gingivitis (mild, reversible gum inflammation) and periodontitis (more serious damage that can occur if gingivitis is left untreated). Gum disease is usually caused by a buildup of plaque—a sticky film of bacteria—on your teeth. Without treatment, it can damage the bone that supports your teeth and may lead to tooth loss. Early signs include red, swollen, or bleeding gums, especially when you brush or floss. Seeing your dentist regularly and keeping up with brushing and flossing at home can help prevent and control gum disease.",
+      "imgUrl": "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=600&q=80"
     },
     {
-      "title":"Title 2",
-      "body":"Body 2",
-      "imgUrl":""
-    }
-,
+      "title": "How to Prevent Gum Disease",
+      "body": "You can reduce your risk of gum disease with good daily habits and regular dental care. Brush your teeth at least twice a day with fluoride toothpaste, using a soft-bristled brush and gentle circular motions along the gum line. Floss or use an interdental brush at least once a day to remove plaque and food between teeth. Replace your toothbrush every 1–3 months or when bristles are worn. Avoid smoking, which increases the risk and severity of gum disease. Limit sugary foods and drinks that feed plaque bacteria. Visit your dentist for check-ups and professional cleanings at least once or twice a year so problems can be caught and treated early.",
+      "imgUrl": "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=600&q=80"
+    },
     {
-      "title":"Title 3",
-      "body":"Body 3",
-      "imgUrl":""
+      "title": "Brushing and Flossing for Healthy Gums",
+      "body": "Proper brushing and flossing are the foundation of gum health. When brushing, hold your toothbrush at a 45-degree angle to your gums and use short, gentle circular motions on the outer, inner, and chewing surfaces of each tooth. Brush for at least two minutes twice a day, and don’t forget your tongue, where bacteria can build up. For flossing, use about 18 inches of floss, wrap it around your fingers, and gently guide it between each tooth. Curve the floss into a C-shape against one tooth and slide it up and down along the side and just under the gum line, then repeat for the other tooth. Do this at least once a day, ideally before brushing at night.",
+      "imgUrl": "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=600&q=80"
+    },
+    {
+      "title": "Signs of Unhealthy Gums",
+      "body": "Knowing the warning signs of gum problems can help you get treatment before damage gets worse. Watch for: bleeding gums when you brush or floss; red, swollen, or tender gums; persistent bad breath or a bad taste in your mouth; gums that are pulling away from your teeth (receding gums); loose or shifting teeth; pus between your gums and teeth; or changes in how your teeth fit when you bite. The first sign is often a little blood on your toothbrush or dental floss. If you notice any of these, see your dentist. Early treatment of gingivitis can usually reverse the problem; waiting can lead to periodontitis and possible tooth loss.",
+      "imgUrl": "https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=600&q=80"
+    },
+    {
+      "title": "Why Regular Dental Check-Ups Matter",
+      "body": "Regular dental visits are important for keeping your gums and teeth healthy. At a check-up, your dentist or hygienist can remove plaque and tartar that you can’t remove at home, especially below the gum line. They can spot early signs of gum disease, cavities, and other problems before they become serious. Many dentists recommend a check-up and cleaning every six months, though some people may need to go more often depending on their risk. If you have gum disease, you may need deeper cleanings (scaling and root planing) or other treatments. Combining professional care with daily brushing and flossing gives you the best chance of maintaining healthy gums for life.",
+      "imgUrl": "https://images.unsplash.com/photo-1622253692010-333f25869a4c?w=600&q=80"
     }
-
   ]
 }

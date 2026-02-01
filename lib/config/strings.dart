@@ -15,6 +15,7 @@ class Strings {
   static String email = "email";
   static String username = "username";
   static String password = "password";
+  static String confirmPassword = "confirmPassword";
   static String newPassword = "newPassword";
   static String changePass = "changePass";
   static String retry = "retry";
@@ -46,6 +47,7 @@ class Strings {
 
 
   static String passwordLengthMsg = "passwordLengthMsg";
+  static String passwordMismatchMsg = "passwordMismatchMsg";
   static String logOut = "logOut";
   static String loginLbl = "loginLbl";
   static String registerLbl = "registerLbl";

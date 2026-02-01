@@ -42,8 +42,6 @@ class HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateMi
     userDataModel = getUser();
     // userDataModel = User(userId: '1', name: 'name');
     BlocProvider.of<HistoryBloc>(context).add(const HomeScreenStartEvent());
-
-
   }
 
   @override
@@ -125,8 +123,15 @@ class HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateMi
                    childCount: infoList.length+1,
                    (context, index) {//build your list item here.
                      if (index == 0) {
-                       return Padding(padding: const EdgeInsets.all(8.0),
-                           child: AppText(text: Strings.lblNews.tr(), size: 20, color: Colors.black,));
+                       return Padding(
+                         padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+                         child: AppText(
+                           text: Strings.lblNews.tr(),
+                           size: 20,
+                           color: colorPrimaryDark,
+                           isBold: true,
+                         ),
+                       );
                      }
                      else {// Build your list items here, adjusting the index
                        return
@@ -159,120 +164,119 @@ class HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateMi
 
 
   _actionsWidget(){
-
     return Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        mainAxisAlignment: MainAxisAlignment.end,
-        children: [
+      crossAxisAlignment: CrossAxisAlignment.center,
+      mainAxisAlignment: MainAxisAlignment.end,
+      children: [
+        const SizedBox(height: 28),
+        _actionButton(
+          icon: CupertinoIcons.person_crop_circle_fill,
+          color: colorPrimary,
+          onPressed: () => context.pushRoute(const ProfileRoute()),
+        ),
+        const SizedBox(height: 10),
+        _actionButton(
+          icon: Icons.language_rounded,
+          color: colorGrey,
+          onPressed: () => showLanguageChangeDialog(context),
+        ),
+        const SizedBox(height: 10),
+        _actionButton(
+          icon: Icons.logout_rounded,
+          color: failedColor,
+          onPressed: _logOut,
+        ),
+      ],
+    );
+  }
 
-          SizedBox(height: 30,),
-
-          Container(
-            width: 40, height: 40,
-            decoration: BoxDecoration(color:  Colors.purple.shade100, borderRadius: BorderRadius.circular(15),),
-            child: IconButton(
-                padding:  EdgeInsets.zero,
-                icon: Icon(CupertinoIcons.profile_circled, size:25, color: Colors.white,),
-                onPressed: () { // open edit profile screen
-                  context.pushRoute(const ProfileRoute());
-                }
-                ),
+  Widget _actionButton({
+    required IconData icon,
+    required Color color,
+    required VoidCallback onPressed,
+  }) {
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onPressed,
+        borderRadius: BorderRadius.circular(14),
+        child: Container(
+          width: 44,
+          height: 44,
+          decoration: BoxDecoration(
+            color: color,
+            borderRadius: BorderRadius.circular(14),
+            boxShadow: [
+              BoxShadow(
+                color: color.withOpacity(0.35),
+                blurRadius: 8,
+                offset: const Offset(0, 2),
+              ),
+            ],
           ),
-
-
-
-          SizedBox(height: 10,),
-
-
-          Container(
-            width: 40, height: 40,
-            decoration: BoxDecoration(color: Colors.grey.shade300, borderRadius: BorderRadius.circular(15),),
-            child: IconButton(
-                padding:  EdgeInsets.zero,
-                icon: Icon(Icons.language, size:25, color: Colors.white,),
-                onPressed: () {  showLanguageChangeDialog(context); }),
-          ),
-
-
-
-          SizedBox(height: 10,),
-
-
-          Container(
-            width: 40,
-            height: 40,
-            decoration: BoxDecoration(color: failedColor, borderRadius: BorderRadius.circular(15),),
-            child: IconButton(
-                padding:  EdgeInsets.zero,
-                icon: Icon(Icons.logout, size:25, color: Colors.white,),
-                onPressed: () {  _logOut(); }),
-          ),
-
-        ],
-      );
-
+          child: Icon(icon, size: 24, color: Colors.white),
+        ),
+      ),
+    );
   }
 
 
 
   _informationItemWidget(InformationModel model){
     return Container(
-      margin: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
-      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(15),),
-      child: InkWell(
-        onTap: () {
-          context.router.push(NewsDetailsRoute(resultModel: model));
-        },
-        child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-
-
-              Container(
-                  width: AppDimensions.getWidth(context, 25),
-                  height: AppDimensions.getWidth(context, 25),
-                  padding: EdgeInsets.all(5),
-                  decoration: BoxDecoration(borderRadius: BorderRadius.circular(15), boxShadow: getShadow(colorPrimaryLight.withOpacity(0.4))),
-                  child :
-
-                  Image.network(model.imgUrl!, fit: BoxFit.cover,
-                    errorBuilder: (BuildContext context, Object exception, StackTrace? stackTrace) {
-                      return Image.asset(ProjectAssets.img.logo.path);
-                    },
-                  )
-
-              ),
-
-
-
-              // SizedBox(width: 30,),
-
-              Padding(
-                padding: EdgeInsets.symmetric(vertical: 15, horizontal: 10),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-
-                    AppText(text:  model.title, size: 16, color: Colors.black,),
-                    SizedBox(height: 10,),
-
-
-                    // Text(model.body!, style: TextStyle(color: Colors.black87, fontSize: 14 ,  ) , overflow: TextOverflow.ellipsis, maxLines: 1,)
-                    //
-                    //
-                    //
-                  ],
+      margin: const EdgeInsets.symmetric(vertical: 6, horizontal: 12),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: getCardShadow(),
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: () => context.router.push(NewsDetailsRoute(resultModel: model)),
+          borderRadius: BorderRadius.circular(16),
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(12),
+                  child: Container(
+                    width: AppDimensions.getWidth(context, 22),
+                    height: AppDimensions.getWidth(context, 22),
+                    color: colorPrimaryLight.withOpacity(0.5),
+                    child: Image.network(
+                      model.imgUrl!,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) => Image.asset(ProjectAssets.img.logo.path),
+                    ),
+                  ),
                 ),
-              )
-
-
-            ],
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      AppText(
+                        text: model.title,
+                        size: 16,
+                        color: colorPrimaryDark,
+                        isBold: true,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                  ),
+                ),
+                Icon(Icons.arrow_forward_ios_rounded, size: 14, color: colorGrey),
+              ],
+            ),
           ),
+        ),
       ),
     );
-
   }
 
 

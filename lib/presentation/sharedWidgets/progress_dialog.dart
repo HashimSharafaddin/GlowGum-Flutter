@@ -1,6 +1,8 @@
 import 'package:glowgum_flutter/config/app_dimensions.dart';
+import 'package:glowgum_flutter/config/colors.dart';
 import 'package:glowgum_flutter/config/strings.dart';
 import 'package:glowgum_flutter/config/theme/gen/assets.gen.dart';
+import 'package:glowgum_flutter/utils/common_themes.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -10,66 +12,45 @@ import 'app_texts.dart';
 class ProgressDialog extends StatelessWidget {
   final String title;
 
-   ProgressDialog({super.key, required this.title});
-
+  ProgressDialog({super.key, required this.title});
 
   @override
   Widget build(BuildContext context) {
-    // TODO: implement build
-    return WillPopScope(
-      onWillPop: () {
-        return Future.value(false);
-      },
+    return PopScope(
+      canPop: false,
       child: Dialog(
-        insetPadding: EdgeInsets.symmetric(horizontal: 55.0, vertical: 30.0),
+        insetPadding: const EdgeInsets.symmetric(horizontal: 40, vertical: 24),
         alignment: AlignmentDirectional.center,
-        child: Padding(
-          padding: EdgeInsets.all(15),
+        backgroundColor: Colors.transparent,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 28),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(20),
+            boxShadow: getCardShadow(),
+          ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Container(
-                  margin: EdgeInsets.all(5),
-                  padding: EdgeInsets.all(8),
-                  width: AppDimensions.getWidth(context, 20),
-                  height: AppDimensions.getWidth(context, 20),
-                  child:
-
-                  Image.asset(ProjectAssets.img.loading.path)
-                  // const CircularProgressIndicator()
-
+                width: AppDimensions.getWidth(context, 22),
+                height: AppDimensions.getWidth(context, 22),
+                padding: const EdgeInsets.all(12),
+                child: Image.asset(ProjectAssets.img.loading.path),
               ),
-              // Container(
-              //     width: double.infinity,
-              //     alignment: AlignmentDirectional.center,
-              //     margin: EdgeInsets.all(5),
-              //     padding: EdgeInsets.all(8),
-              //     child: AppText(
-              //       size: 20,
-              //       text: title,
-              //       color: Colors.black87,
-              //       isBold: true,
-              //     )),
-              Container(
-                  width: double.infinity,
-                  alignment: AlignmentDirectional.center,
-                  padding: EdgeInsets.all(8),
-                  child: AppText(
-                      size: 16,
-                      text: Strings.please_wait.tr(),
-                      color: Colors.black)),
-              const SizedBox(
-                height: 10,
+              const SizedBox(height: 16),
+              AppText(
+                size: 16,
+                text: Strings.please_wait.tr(),
+                color: colorPrimaryDark,
+                isBold: true,
               ),
+              const SizedBox(height: 4),
             ],
           ),
         ),
       ),
     );
-  }
-
-  Future<bool> _onWillPop() {
-    return Future.value(false);
   }
 }

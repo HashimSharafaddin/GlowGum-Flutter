@@ -2,9 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../config/colors.dart';
 
-
-
-
 class MainButton extends StatelessWidget {
   final String? text;
   final VoidCallback onTap;
@@ -27,36 +24,51 @@ class MainButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return
-
-      SizedBox(
-        width: double.infinity,
-        child: ElevatedButton(
-
-          style:
-          ButtonStyle(
-            shape: MaterialStateProperty.all(RoundedRectangleBorder(borderRadius: BorderRadius.circular(10))),
-            backgroundColor: MaterialStateProperty.all(color),
-            padding: MaterialStateProperty.all(EdgeInsets.all(11)),
-            elevation: MaterialStateProperty.all(5),
-            shadowColor: MaterialStateProperty.all(Colors.black54.withOpacity(0.3)),
-
-          ),
-          onPressed: onTap,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              prefixWidget ?? Container(),
-              const SizedBox(width: 8),
-              Text(
-                text!,
-                style: TextStyle(fontSize: fontSize,color: textColor),
-                textAlign: TextAlign.center,
-              ),
-              suffixWidget ?? Container(),
-            ],
+    return SizedBox(
+      width: double.infinity,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(14),
+          child: Ink(
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+            decoration: BoxDecoration(
+              color: color,
+              borderRadius: BorderRadius.circular(14),
+              boxShadow: [
+                BoxShadow(
+                  color: (color ?? colorPrimary).withOpacity(0.35),
+                  offset: const Offset(0, 4),
+                  blurRadius: 10,
+                  spreadRadius: 0,
+                ),
+              ],
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (prefixWidget != null) ...[prefixWidget!, const SizedBox(width: 10)],
+                Flexible(
+                  child: Text(
+                    text ?? '',
+                    style: TextStyle(
+                      fontSize: fontSize,
+                      color: textColor,
+                      fontFamily: 'Cairo',
+                      fontWeight: FontWeight.w600,
+                    ),
+                    textAlign: TextAlign.center,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                if (suffixWidget != null) ...[const SizedBox(width: 10), suffixWidget!],
+              ],
+            ),
           ),
         ),
-      );
+      ),
+    );
   }
 }

@@ -10,7 +10,6 @@ import '../../../../config/strings.dart';
 import '../../../../config/theme/gen/assets.gen.dart';
 import '../../../../domain/models/processing_result.dart';
 import '../../../../routes/app_router.dart';
-import '../../../../utils/common_themes.dart';
 import '../../../../utils/shared_prefrences_helper.dart';
 import '../bloc/history_bloc.dart';
 
@@ -24,90 +23,106 @@ class HistoryItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
-    return
-
-      Container(
-          decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(10),
-              color: Colors.white,
-              boxShadow: getShadow(colorPrimaryLight.withOpacity(0.4))
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(16),
+        color: Colors.white,
+        boxShadow: [
+          BoxShadow(
+            color: colorPrimaryDark.withOpacity(0.06),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
           ),
-          margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-          width: double.infinity,
-          child: InkWell(
-              onTap: () async {
-                final lngID = await getLangId();
-                var resultModel = ProcessingResultModel(
-                    status: model.isHealthy,
-                    processed_image_url: model.imagePath,
-                    statusReport:  lngID == 1 ? model.reportText : model.reportTextEng
-                );
-
-                context.pushRoute(ProcessingResultRoute(resultModel: resultModel));
-
-
-              },
-              child: ClipRect(
-                  child: Banner(
-                      message: getBannerText(model),
-                      color: getColorByStatus(model),
-                      location: BannerLocation.topStart,
-                      child:
-                      Padding(
-                        padding: const EdgeInsets.all(10),
-                        child:
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-
-                          children: [
-
-                            Row(
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-
-                                Expanded(child: Container()),
-
-                                Text(model.date ?? '', style: TextStyle(color: Colors.black, fontSize: 18),),
-
-                                Expanded(child: Container()),
-
-                                Container(
-                                  width: 40,
-                                  height: 40,
-                                  decoration: BoxDecoration(color: failedColor, borderRadius: BorderRadius.circular(15),),
-                                  child: IconButton(
-                                      padding:  EdgeInsets.zero,
-                                      icon: Icon(Icons.delete, size:25, color: Colors.white,),
-                                      onPressed: () {
-                                        BlocProvider.of<HistoryBloc>(context).add(DeleteHistoryItemEvent(userId: userData!.userId, historyId: model.id!));
-                                      }),
-                                ),
-
-                              ],
+        ],
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: () async {
+            final lngID = await getLangId();
+            var resultModel = ProcessingResultModel(
+              status: model.isHealthy,
+              processed_image_url: model.imagePath,
+              statusReport: lngID == 1 ? model.reportText : model.reportTextEng,
+            );
+            context.pushRoute(ProcessingResultRoute(resultModel: resultModel));
+          },
+          borderRadius: BorderRadius.circular(16),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(16),
+            child: Banner(
+              message: getBannerText(model),
+              color: getColorByStatus(model),
+              location: BannerLocation.topStart,
+              child: Padding(
+                padding: const EdgeInsets.all(14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        SizedBox(width: 15,),
+                        Expanded(
+                          child: Text(
+                            model.date ?? '',
+                            style: const TextStyle(
+                              color: colorPrimaryDark,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
                             ),
-
-                            const SizedBox(height: 10,),
-
-                            Container(
-                              margin: EdgeInsets.symmetric(horizontal: 10),
-                              height: 200,
-                              decoration: BoxDecoration(borderRadius: BorderRadius.circular(10), color: Colors.white),
-                              child:
-                              Image.network('$imageDirURL${model.imagePath!}',
-                                errorBuilder: (BuildContext context, Object exception, StackTrace? stackTrace) {
-                                  return Image.asset(ProjectAssets.img.logo.path);
-                                },
-                              )
-
-                            ),
-
-                            SizedBox(height: 5,),
-                          ],
+                          ),
                         ),
-                      )
-                  ))));
+                        Material(
+                          color: Colors.transparent,
+                          child: InkWell(
+                            onTap: () {
+                              BlocProvider.of<HistoryBloc>(context).add(
+                                DeleteHistoryItemEvent(userId: userData.userId, historyId: model.id!),
+                              );
+                            },
+                            borderRadius: BorderRadius.circular(12),
+                            child: Container(
+                              width: 44,
+                              height: 44,
+                              decoration: BoxDecoration(
+                                color: failedColor.withOpacity(0.9),
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: const Icon(Icons.delete_outline_rounded, size: 24, color: Colors.white),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    Container(
+                      margin: const EdgeInsets.symmetric(horizontal: 4),
+                      height: 200,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(12),
+                        color: colorPrimaryLight.withOpacity(0.3),
+                      ),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(12),
+                        child: Image.network(
+                          '$imageDirURL${model.imagePath!}',
+                          fit: BoxFit.cover,
+                          errorBuilder: (_, __, ___) => Image.asset(ProjectAssets.img.logo.path),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 
 

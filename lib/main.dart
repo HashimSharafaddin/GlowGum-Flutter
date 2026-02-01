@@ -1,14 +1,18 @@
 import 'package:glowgum_flutter/config/app/dental_app.dart';
+import 'package:glowgum_flutter/config/simple_bloc_observer.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'config/colors.dart';
 import 'injection_container.dart' as di;
 import 'package:glowgum_flutter/utils/shared_prefrences_helper.dart';
 
 void main() async {
-
   WidgetsFlutterBinding.ensureInitialized();
+
+  Bloc.observer = SimpleBlocObserver();
+
   await EasyLocalization.ensureInitialized();
   await di.init();
 

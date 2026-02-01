@@ -33,26 +33,27 @@ class UploadImageScreenState extends State<UploadImageScreen> with SingleTickerP
 
   @override
   Widget build(BuildContext context) {
-    return
-      Scaffold(
-          appBar: AppBar(title: Text(context.tr(Strings.diagnosis)),),
-          body:
-          SafeArea(
-              child:
-              Stack(
-                alignment: Alignment.center,
-                children: [
-                  const ScreenBackgroundCurved(topLeft: true, bottomRight: true,),
-                  Container(
-                      alignment: Alignment.center,
-                      padding: EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-                      width: double.infinity,
-                      child: _pageBody()
-                  ),
-                ],
-              )
-        )
-      );
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        title: Text(context.tr(Strings.diagnosis)),
+        elevation: 0,
+      ),
+      body: SafeArea(
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            const ScreenBackgroundCurved(topLeft: true, bottomRight: true),
+            Container(
+              alignment: Alignment.center,
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+              width: double.infinity,
+              child: _pageBody(),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   _pageBody(){
@@ -94,17 +95,9 @@ class UploadImageScreenState extends State<UploadImageScreen> with SingleTickerP
 
 
           return
-            Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
 
-
-
-                  const SizedBox(height: 5,),
-
-                  _attachmentWidget()
-                ]
+            SingleChildScrollView(
+                child: _attachmentWidget()
             );
         },
       );
@@ -119,116 +112,124 @@ class UploadImageScreenState extends State<UploadImageScreen> with SingleTickerP
 
 
    Widget _attachmentWidget(){
-
-     return
-       Column(
-         crossAxisAlignment: CrossAxisAlignment.center,
-         mainAxisAlignment: MainAxisAlignment.center,
-         children: [
-           
-           
-           Container(
-             decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(15)),
-             padding: EdgeInsets.all(10),
-             child:
-             Column(
-               crossAxisAlignment: CrossAxisAlignment.center,
-               mainAxisAlignment: MainAxisAlignment.center,
-               children: [
-
-                 AppText(text: Strings.choose_mouth_image.tr(), size: 18 ,color: Colors.black87,),
-
-                 SizedBox(height: 25,),
-
-
-                 AppText(text: Strings.choose_img_using.tr(), size: 14 ,color: Colors.black87,),
-
-                 SizedBox(height: 15,),
-
-                 Row(
-                     crossAxisAlignment: CrossAxisAlignment.center,
-                     mainAxisAlignment: MainAxisAlignment.center,
-                     children: [
-
-
-
-                       Container(
-                         decoration: BoxDecoration(
-                           color: colorPrimary,
-                           borderRadius: BorderRadius.circular(8),
-                         ),
-                         child: IconButton(
-                             padding: EdgeInsets.all(5),
-                             icon: Icon(Icons.camera_alt, size:40, color: Colors.black,),
-                             onPressed: () {
-                               getImageFromCamera();
-                             }),
-                       ),
-
-
-                       const SizedBox(width: 20),
-
-
-                       Container(
-                         decoration: BoxDecoration(
-                           color: colorPrimaryLight,
-                           borderRadius: BorderRadius.circular(8),
-                         ),
-                         child: IconButton(
-                             padding: const EdgeInsets.all(5),
-                             icon: Icon(Icons.image, size:40, color: Colors.black,),
-                             onPressed: () {  getImageFromGallery(); }),
-                       ),
-
-
-
-
-
-                     ]
-                 ),
-
-                 SizedBox(height: 20,),
-
-
-
-               ],
-             )
-             ,
-           ),
-           const SizedBox(width: 20),
-
-
-
-           _image == null ? Container():
-            Container(
-              height: AppDimensions.getHeight(context, 40),
-               margin: EdgeInsets.only(top: 20),
-               padding: EdgeInsets.all(8),
-               decoration: BoxDecoration(
-                 color: Colors.white,
-                 borderRadius: BorderRadius.circular(8),
+     return Column(
+       crossAxisAlignment: CrossAxisAlignment.center,
+       mainAxisAlignment: MainAxisAlignment.center,
+       children: [
+         Container(
+           decoration: BoxDecoration(
+             color: Colors.white,
+             borderRadius: BorderRadius.circular(20),
+             boxShadow: [
+               BoxShadow(
+                 color: colorPrimaryDark.withOpacity(0.06),
+                 blurRadius: 16,
+                 offset: const Offset(0, 4),
                ),
-               child:   Image.file(_image!),
+             ],
            ),
-
-
-           SizedBox(height: 20,),
-
-
-           _image == null ? Container():
+           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 28),
+           child: Column(
+             crossAxisAlignment: CrossAxisAlignment.center,
+             mainAxisAlignment: MainAxisAlignment.center,
+             children: [
+               AppText(
+                 text: Strings.choose_mouth_image.tr(),
+                 size: 18,
+                 color: colorPrimaryDark,
+                 isBold: true,
+               ),
+               const SizedBox(height: 12),
+               AppText(
+                 text: Strings.choose_img_using.tr(),
+                 size: 14,
+                 color: colorGrey,
+               ),
+               const SizedBox(height: 24),
+               Row(
+                 mainAxisAlignment: MainAxisAlignment.center,
+                 children: [
+                   _pickButton(
+                     icon: Icons.camera_alt_rounded,
+                     color: colorPrimary,
+                     onPressed: getImageFromCamera,
+                   ),
+                   const SizedBox(width: 24),
+                   _pickButton(
+                     icon: Icons.photo_library_rounded,
+                     color: colorPrimaryLight,
+                     onPressed: getImageFromGallery,
+                   ),
+                 ],
+               ),
+               const SizedBox(height: 20),
+             ],
+           ),
+         ),
+         const SizedBox(height: 24),
+         if (_image != null)
+           Container(
+             height: AppDimensions.getHeight(context, 38),
+             margin: const EdgeInsets.only(top: 8),
+             padding: const EdgeInsets.all(10),
+             decoration: BoxDecoration(
+               color: Colors.white,
+               borderRadius: BorderRadius.circular(16),
+               boxShadow: [
+                 BoxShadow(
+                   color: colorPrimaryDark.withOpacity(0.06),
+                   blurRadius: 12,
+                   offset: const Offset(0, 2),
+                 ),
+               ],
+             ),
+             child: ClipRRect(
+               borderRadius: BorderRadius.circular(12),
+               child: Image.file(_image!, fit: BoxFit.contain),
+             ),
+           ),
+         if (_image != null) const SizedBox(height: 20),
+         if (_image != null)
            MainButton(
-             text: Strings.send_image.tr() ,
+             text: Strings.send_image.tr(),
              onTap: () {
                var fileName = selectedImage!.path.split('/').last;
                BlocProvider.of<UploadImageBloc>(context).add(StartUploadEvent(file: selectedImage!, fileName: fileName));
-             }
+             },
            ),
+         const SizedBox(height: 12),
+       ],
+     );
+   }
 
-
-           SizedBox(height: 10,),
-
-         ],
-       );
+   Widget _pickButton({
+     required IconData icon,
+     required Color color,
+     required VoidCallback onPressed,
+   }) {
+     return Material(
+       color: Colors.transparent,
+       child: InkWell(
+         onTap: onPressed,
+         borderRadius: BorderRadius.circular(16),
+         child: Container(
+           width: 72,
+           height: 72,
+           decoration: BoxDecoration(
+             color: color,
+             borderRadius: BorderRadius.circular(16),
+             boxShadow: [
+               BoxShadow(
+                 color: colorPrimaryDark.withOpacity(0.1),
+                 blurRadius: 10,
+                 offset: const Offset(0, 4),
+               ),
+             ],
+           ),
+           child: Icon(icon, size: 36, color: colorPrimaryDark),
+         ),
+       ),
+     );
    }
 
 
