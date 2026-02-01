@@ -40,6 +40,13 @@ The project aims to provide an easy, mobile-first way for users to:
 
 ---
 
+## Diagnosis report
+
+- **Report language:** The diagnosis report returned from the server is based on the selected app language (Arabic or English). The app sends the current locale so the backend can return the report text in the user’s language.
+- **Processed image:** The returned image has markers at the detected infections from the uploaded image, with the type of each infection indicated (e.g. labeled regions or annotations on the image).
+
+---
+
 ## Work Flow
 
 ```
